@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ZK Bank Support — Report transaction issues, get crypto support, and resolve international fee disputes fast." />
+  <title>ZK Bank Support</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+    input, textarea, select { font-family: inherit; }
+
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      --blue-50:  #eff8ff;
+      --blue-100: #dbeffe;
+      --blue-200: #bae2fd;
+      --blue-400: #38bdf8;
+      --blue-500: #0ea5e9;
+      --blue-600: #0284c7;
+      --blue-700: #0369a1;
+      --blue-900: #0c4a6e;
+      --gray-50:  #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --red-500:   #ef4444;
+      --red-100:   #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.10), 0 4px 12px rgba(0,0,0,.06);
+      --shadow-xl: 0 24px 64px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition: .22s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in {
+      opacity: 0;
+      transition: opacity .7s ease;
+    }
+    .fade-in.visible { opacity: 1; }
+    .stagger-1 { transition-delay: .08s; }
+    .stagger-2 { transition-delay: .16s; }
+    .stagger-3 { transition-delay: .24s; }
+    .stagger-4 { transition-delay: .32s; }
+    .stagger-5 { transition-delay: .40s; }
+    .stagger-6 { transition-delay: .48s; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid rgba(14,165,233,.10);
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+    .navbar.scrolled {
+      box-shadow: 0 2px 24px rgba(14,165,233,.10);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      border-radius: 8px;
+    }
+    .nav-logo-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--blue-700);
+      letter-spacing: -.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue-600); }
+    .nav-cta {
+      background: var(--blue-600);
+      color: #fff !important;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: .85rem !important;
+      font-weight: 600 !important;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition) !important;
+      box-shadow: 0 2px 10px rgba(2,132,199,.25);
+    }
+    .nav-cta:hover {
+      background: var(--blue-700) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(2,132,199,.35) !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gray-700);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 24px 28px;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 999;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--blue-600); }
+    .mobile-menu .nav-cta {
+      margin-top: 8px;
+      text-align: center;
+      border-radius: 999px;
+      padding: 13px;
+      border-bottom: none;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, #f0f9ff 0%, #e0f2fe 35%, #ffffff 65%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(14,165,233,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px; left: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(56,189,248,.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      color: var(--blue-700);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--blue-500);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--gray-500);
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(2,132,199,.30);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(2,132,199,.40);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--blue-700);
+      border: 1.5px solid var(--blue-200);
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary:hover {
+      border-color: var(--blue-400);
+      background: var(--blue-50);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .78rem;
+      color: var(--gray-400);
+      font-weight: 500;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .hero-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(14,165,233,.10);
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .hero-card-title {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .status-badge {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-pending { background: var(--amber-100); color: #b45309; }
+    .status-review  { background: var(--blue-100); color: var(--blue-700); }
+    .status-resolved{ background: var(--green-100); color: #15803d; }
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .ticket-row:last-child { border-bottom: none; }
+    .ticket-id { font-size: .82rem; font-weight: 600; color: var(--gray-700); }
+    .ticket-desc { font-size: .78rem; color: var(--gray-400); margin-top: 2px; }
+    .ticket-amount { font-size: .88rem; font-weight: 700; color: var(--gray-900); }
+    .float-chip {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--blue-100);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--blue-700);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--gray-900);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.02rem;
+      color: var(--gray-500);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 60px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* ============================================================
+       QUICK ACTIONS
+    ============================================================ */
+    .quick-actions {
+      background: var(--gray-50);
+      padding: 60px 24px;
+      border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .qa-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .qa-btn {
+      background: #fff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: left;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .qa-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--blue-50), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .qa-btn:hover {
+      border-color: var(--blue-300);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .qa-btn:hover::before { opacity: 1; }
+    .qa-btn:active { transform: translateY(-1px); }
+    .qa-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--blue-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      transition: background var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+    .qa-btn:hover .qa-icon { background: var(--blue-100); }
+    .qa-content { position: relative; z-index: 1; }
+    .qa-label {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 4px;
+    }
+    .qa-desc { font-size: .78rem; color: var(--gray-500); line-height: 1.5; }
+    .qa-arrow {
+      position: absolute;
+      top: 20px; right: 18px;
+      color: var(--gray-300);
+      font-size: .9rem;
+      transition: color var(--transition), transform var(--transition);
+    }
+    .qa-btn:hover .qa-arrow { color: var(--blue-500); transform: translateX(3px); }
+
+    /* ============================================================
+       SUPPORT CATEGORIES
+    ============================================================ */
+    .categories-bg {
+      background: #fff;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .cat-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-400), var(--blue-600));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .cat-card:hover {
+      border-color: var(--blue-200);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .cat-card:hover::after { transform: scaleX(1); }
+    .cat-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .cat-icon-blue { background: var(--blue-50); }
+    .cat-icon-green { background: var(--green-100); }
+    .cat-icon-amber { background: var(--amber-100); }
+    .cat-icon-red { background: var(--red-100); }
+    .cat-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+    .cat-desc {
+      font-size: .85rem;
+      color: var(--gray-500);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .cat-link {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap var(--transition);
+    }
+    .cat-card:hover .cat-link { gap: 9px; }
+
+    /* ============================================================
+       COMPLAINT FORM
+    ============================================================ */
+    .form-section {
+      background: linear-gradient(160deg, var(--blue-50) 0%, #fff 50%);
+    }
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .form-info-block {
+      position: sticky;
+      top: 100px;
+    }
+    .form-trust-items {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .trust-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .trust-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .trust-text strong { display: block; font-size: .88rem; font-weight: 700; color: var(--gray-800); }
+    .trust-text span { font-size: .78rem; color: var(--gray-500); }
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 7px;
+      letter-spacing: .02em;
+    }
+    .form-label span { color: var(--red-500); margin-left: 2px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--gray-50);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: .9rem;
+      color: var(--gray-800);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      appearance: none;
+    }
+    .form-input::placeholder { color: var(--gray-300); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+      background: #fff;
+    }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .form-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .file-upload {
+      border: 2px dashed var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .file-upload:hover {
+      border-color: var(--blue-300);
+      background: var(--blue-50);
+    }
+    .file-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-upload-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .file-upload-text { font-size: .85rem; color: var(--gray-500); }
+    .file-upload-text strong { color: var(--blue-600); }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: #fff;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      box-shadow: 0 4px 20px rgba(2,132,199,.30);
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(2,132,199,.40);
+    }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit.loading { opacity: .7; pointer-events: none; }
+    .form-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--gray-400);
+      margin-top: 14px;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .form-success.show { display: block; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: var(--green-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+    .success-title { font-size: 1.4rem; font-weight: 800; color: var(--gray-900); margin-bottom: 10px; }
+    .success-sub { font-size: .9rem; color: var(--gray-500); line-height: 1.6; }
+    .ticket-ref {
+      display: inline-block;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-200);
+      color: var(--blue-700);
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       STATUS TRACKER
+    ============================================================ */
+    .tracker-section {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .tracker-search {
+      display: flex;
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 56px;
+    }
+    .tracker-input {
+      flex: 1;
+      background: #fff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      font-size: .95rem;
+      color: var(--gray-800);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .tracker-input:focus {
+      outline: none;
+      border-color: var(--blue-400);
+      box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+    }
+    .tracker-btn {
+      background: var(--blue-600);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      font-size: .9rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+    .tracker-btn:hover {
+      background: var(--blue-700);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(2,132,199,.30);
+    }
+    .tracker-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-200);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .tracker-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .tracker-id { font-size: 1.1rem; font-weight: 800; color: var(--gray-900); }
+    .tracker-date { font-size: .8rem; color: var(--gray-400); margin-top: 3px; }
+    .steps-track {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .step-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .step-item::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      right: -50%;
+      height: 2px;
+      background: var(--gray-200);
+      z-index: 0;
+    }
+    .step-item:last-child::before { display: none; }
+    .step-item.done::before { background: var(--blue-400); }
+    .step-circle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      transition: all var(--transition);
+      border: 2.5px solid var(--gray-200);
+      background: #fff;
+      color: var(--gray-400);
+    }
+    .step-item.done .step-circle {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(2,132,199,.15);
+    }
+    .step-item.active .step-circle {
+      border-color: var(--blue-400);
+      color: var(--blue-600);
+      box-shadow: 0 0 0 4px rgba(56,189,248,.20);
+      animation: stepPulse 2s infinite;
+    }
+    @keyframes stepPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(56,189,248,.20); }
+      50% { box-shadow: 0 0 0 8px rgba(56,189,248,.10); }
+    }
+    .step-label { font-size: .75rem; font-weight: 600; color: var(--gray-400); }
+    .step-item.done .step-label,
+    .step-item.active .step-label { color: var(--blue-700); }
+    .tracker-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-100);
+    }
+    .tracker-detail-item { }
+    .tracker-detail-label { font-size: .72rem; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    .tracker-detail-value { font-size: .9rem; font-weight: 700; color: var(--gray-800); }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq-section { background: #fff; }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .faq-item.open {
+      border-color: var(--blue-200);
+      box-shadow: var(--shadow-md);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      text-align: left;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: var(--gray-50); }
+    .faq-item.open .faq-question { background: var(--blue-50); }
+    .faq-q-text {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.4;
+    }
+    .faq-item.open .faq-q-text { color: var(--blue-700); }
+    .faq-chevron {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: .7rem;
+      color: var(--gray-500);
+      transition: transform var(--transition), background var(--transition), color var(--transition);
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--blue-100);
+      color: var(--blue-700);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .38s cubic-bezier(.4,0,.2,1), padding var(--transition);
+    }
+    .faq-item.open .faq-answer { max-height: 500px; }
+    .faq-answer-inner {
+      padding: 0 22px 20px;
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.75;
+      border-top: 1px solid var(--blue-100);
+      padding-top: 16px;
+    }
+
+    /* ============================================================
+       CONTACT / LIVE CHAT
+    ============================================================ */
+    .contact-section {
+      background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: #fff;
+    }
+    .contact-section .section-tag { color: var(--blue-200); }
+    .contact-section .section-title { color: #fff; }
+    .contact-section .section-sub { color: rgba(255,255,255,.65); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+    .contact-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .contact-card:hover {
+      background: rgba(255,255,255,.14);
+      transform: translateX(4px);
+    }
+    .contact-card-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-card-label { font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; }
+    .contact-card-value { font-size: .95rem; font-weight: 700; color: #fff; margin-top: 3px; }
+    .live-chat-panel {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .chat-panel-header {
+      background: rgba(255,255,255,.10);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .chat-avatar {
+      width: 36px; height: 36px;
+      background: var(--blue-400);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .chat-agent-name { font-size: .9rem; font-weight: 700; color: #fff; }
+    .chat-agent-status {
+      font-size: .72rem;
+      color: var(--green-500);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chat-agent-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--green-500);
+      border-radius: 50%;
+    }
+    .chat-messages {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 200px;
+    }
+    .chat-msg {
+      max-width: 80%;
+      font-size: .85rem;
+      line-height: 1.5;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+    }
+    .chat-msg.agent {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      align-self: flex-start;
+    }
+    .chat-msg.user {
+      background: var(--blue-500);
+      color: #fff;
+      align-self: flex-end;
+    }
+    .chat-input-row {
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.20);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: .85rem;
+      color: #fff;
+      transition: all var(--transition);
+    }
+    .chat-input::placeholder { color: rgba(255,255,255,.40); }
+    .chat-input:focus { outline: none; border-color: rgba(255,255,255,.50); background: rgba(255,255,255,.15); }
+    .chat-send {
+      background: var(--blue-500);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: .85rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+    .chat-send:hover { background: var(--blue-400); transform: scale(1.04); }
+    .start-chat-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+      color: #fff;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: .95rem;
+      font-weight: 700;
+      margin-top: 14px;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .start-chat-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,.20);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255,255,255,.55);
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand img { height: 36px; border-radius: 7px; margin-bottom: 14px; }
+    .footer-brand p { font-size: .82rem; line-height: 1.7; max-width: 260px; }
+    .footer-col-title { font-size: .72rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { font-size: .82rem; color: rgba(255,255,255,.50); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--blue-400); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-legal { font-size: .75rem; }
+    .footer-badges { display: flex; gap: 10px; }
+    .footer-badge {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: .7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.45);
+      letter-spacing: .04em;
+    }
+
+    /* ============================================================
+       NOTIFICATION TOAST
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--gray-900);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      font-size: .88rem;
+      font-weight: 500;
+      z-index: 9999;
+      box-shadow: var(--shadow-xl);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 280px;
+      max-width: 380px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast-icon { font-size: 1.1rem; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { display: none; }
+      .form-layout { grid-template-columns: 1fr; }
+      .form-info-block { position: static; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 72px 20px; }
+      .hero { padding: 100px 20px 64px; }
+      .form-card { padding: 28px 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-row .form-group { grid-column: auto; }
+      .tracker-card { padding: 24px 18px; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 22px; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+      .tracker-search { flex-direction: column; }
+      .steps-track { gap: 0; }
+      .step-label { font-size: .65rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="https://i.postimg.cc/SsQ1Jp9F/IMG-4592.png" alt="ZK Bank Logo" loading="lazy" />
+        <span class="nav-logo-text">ZK Bank Support</span>
+      </a>
+      <div class="nav-links">
+        <a href="#categories">Services</a>
+        <a href="#complaint">Submit Case</a>
+        <a href="#tracker">Track Status</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Live Chat</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#categories">Services</a>
+    <a href="#complaint">Submit Case</a>
+    <a href="#tracker">Track Status</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="nav-cta">Live Chat</a>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">Secure Support Portal</div>
+        <h1 class="fade-up stagger-1">
+          Expert Help for <span>Every Transaction</span> Issue
+        </h1>
+        <p class="hero-sub fade-up stagger-2">
+          Report failed transfers, dispute Bitcoin transactions, resolve international fee issues, and get real answers — fast. ZK Bank Support is available 24/7.
+        </p>
+        <div class="hero-actions fade-up stagger-3">
+          <a href="#contact" class="btn-primary" onclick="openLiveChat(); return false;">
+            <span>📋</span> Start Live Chat
+          </a>
+          <a href="#tracker" class="btn-secondary">
+            <span>🔍</span> Track My Case
+          </a>
+        </div>
+        <div class="hero-stats fade-up stagger-4">
+          <div class="stat-item">
+            <div class="stat-value">48h</div>
+            <div class="stat-label">Avg. Response</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">97%</div>
+            <div class="stat-label">Resolution Rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Live Support</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">256-bit</div>
+            <div class="stat-label">SSL Encrypted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-in stagger-2">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-card-title">Recent Tickets</span>
+            <span class="status-badge status-review">Live Queue</span>
+          </div>
+          <div class="ticket-row">
+            <div>
+              <div class="ticket-id">#TKT-20481</div>
+              <div class="ticket-desc">Bitcoin withdrawal delayed</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ticket-amount">$2,440.00</div>
+              <span class="status-badge status-review" style="font-size:.68rem;">Reviewing</span>
+            </div>
+          </div>
+          <div class="ticket-row">
+            <div>
+              <div class="ticket-id">#TKT-20479</div>
+              <div class="ticket-desc">Intl. transfer fee dispute</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ticket-amount">$189.50</div>
+              <span class="status-badge status-resolved" style="font-size:.68rem;">Resolved</span>
+            </div>
+          </div>
+          <div class="ticket-row">
+            <div>
+              <div class="ticket-id">#TKT-20475</div>
+              <div class="ticket-desc">Failed USDT transaction</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="ticket-amount">$5,800.00</div>
+              <span class="status-badge status-pending" style="font-size:.68rem;">Pending</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card" style="margin-left:28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="width:10px;height:10px;background:var(--green-500);border-radius:50%;animation:pulse 2s infinite;"></div>
+            <span style="font-size:.8rem;font-weight:600;color:var(--gray-600);">Support agent online</span>
+          </div>
+          <p style="font-size:.85rem;color:var(--gray-500);line-height:1.6;">Hello! I'm Alex from ZK Bank. I can help with crypto disputes, failed transfers, and fee refunds.</p>
+          <div style="margin-top:12px;background:var(--blue-50);border-radius:var(--radius-sm);padding:10px 14px;font-size:.82rem;color:var(--blue-700);font-weight:600;">
+            ⌨ Agent is typing...
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUICK ACTIONS ===================== -->
+  <div class="quick-actions" id="quickactions">
+    <div class="qa-grid">
+      <button class="qa-btn fade-up" onclick="scrollToForm('crypto')">
+        <div class="qa-icon">₿</div>
+        <div class="qa-content">
+          <div class="qa-label">Crypto Support</div>
+          <div class="qa-desc">Bitcoin, USDT, ETH issues</div>
+        </div>
+        <span class="qa-arrow">→</span>
+      </button>
+      <button class="qa-btn fade-up stagger-1" onclick="scrollToForm('failed')">
+        <div class="qa-icon">⚡</div>
+        <div class="qa-content">
+          <div class="qa-label">Failed Transfers</div>
+          <div class="qa-desc">Stuck or reversed payments</div>
+        </div>
+        <span class="qa-arrow">→</span>
+      </button>
+      <button class="qa-btn fade-up stagger-2" onclick="scrollToForm('international')">
+        <div class="qa-icon">🌍</div>
+        <div class="qa-content">
+          <div class="qa-label">International Fees</div>
+          <div class="qa-desc">Dispute foreign transaction fees</div>
+        </div>
+        <span class="qa-arrow">→</span>
+      </button>
+      <button class="qa-btn fade-up stagger-3" onclick="scrollToForm('unauthorized')">
+        <div class="qa-icon">🔒</div>
+        <div class="qa-content">
+          <div class="qa-label">Unauthorized Charge</div>
+          <div class="qa-desc">Report suspicious activity</div>
+        </div>
+        <span class="qa-arrow">→</span>
+      </button>
+      <button class="qa-btn fade-up stagger-4" onclick="scrollToForm('delay')">
+        <div class="qa-icon">⏱</div>
+        <div class="qa-content">
+          <div class="qa-label">Transfer Delay</div>
+          <div class="qa-desc">Funds not received on time</div>
+        </div>
+        <span class="qa-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== SUPPORT CATEGORIES ===================== -->
+  <section class="categories-bg" id="categories">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-tag fade-up">What we handle</div>
+        <h2 class="section-title fade-up stagger-1">Full-Spectrum <br />Financial Support</h2>
+        <p class="section-sub fade-up stagger-2">From blockchain disputes to wire transfer delays, our specialists resolve complex banking and crypto issues with precision.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-up" onclick="scrollToForm('crypto')">
+          <div class="cat-icon-wrap cat-icon-amber"><span style="font-size:1.6rem;">₿</span></div>
+          <div class="cat-title">Cryptocurrency Issues</div>
+          <div class="cat-desc">Resolve stuck Bitcoin transactions, failed USDT transfers, ETH gas fee disputes, and wallet recovery — across all major blockchains.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+        <div class="cat-card fade-up stagger-1" onclick="scrollToForm('failed')">
+          <div class="cat-icon-wrap cat-icon-red"><span style="font-size:1.6rem;">⚡</span></div>
+          <div class="cat-title">Failed Transactions</div>
+          <div class="cat-desc">Money deducted but not received? Our team traces and resolves failed ACH, SWIFT, SEPA, and blockchain transactions with full documentation.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+        <div class="cat-card fade-up stagger-2" onclick="scrollToForm('international')">
+          <div class="cat-icon-wrap cat-icon-blue"><span style="font-size:1.6rem;">🌍</span></div>
+          <div class="cat-title">International Transfers</div>
+          <div class="cat-desc">Dispute excessive fees on cross-border payments, SWIFT charges, FX markups, and correspondent bank deductions on international wires.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+        <div class="cat-card fade-up stagger-3" onclick="scrollToForm('unauthorized')">
+          <div class="cat-icon-wrap cat-icon-red"><span style="font-size:1.6rem;">🔒</span></div>
+          <div class="cat-title">Unauthorized Charges</div>
+          <div class="cat-desc">Identify and dispute fraudulent transactions on your account. We initiate chargeback processes and work with fraud prevention teams directly.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+        <div class="cat-card fade-up stagger-4" onclick="scrollToForm('delay')">
+          <div class="cat-icon-wrap cat-icon-blue"><span style="font-size:1.6rem;">⏱</span></div>
+          <div class="cat-title">Transfer Delays</div>
+          <div class="cat-desc">Funds taking too long to arrive? We investigate holds, compliance flags, and processing bottlenecks to get your money moving again.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+        <div class="cat-card fade-up stagger-5" onclick="scrollToForm('account')">
+          <div class="cat-icon-wrap cat-icon-green"><span style="font-size:1.6rem;">🏦</span></div>
+          <div class="cat-title">Account Disputes</div>
+          <div class="cat-desc">Challenge incorrect balances, erroneous account fees, overdraft charges, and other account-level discrepancies with documented evidence.</div>
+          <div class="cat-link">Open a case <span>→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMPLAINT FORM ===================== -->
+  <section class="form-section" id="complaint">
+    <div class="section-inner">
+      <div class="form-layout">
+        <!-- Left info -->
+        <div class="form-info-block">
+          <div class="section-tag fade-up">Secure Submission</div>
+          <h2 class="section-title fade-up stagger-1">Submit Your Complaint</h2>
+          <p class="section-sub fade-up stagger-2">Fill out the form with as much detail as possible. Our specialists typically respond within 24–48 hours.</p>
+          <div class="form-trust-items">
+            <div class="trust-item fade-up stagger-2">
+              <div class="trust-icon">🔐</div>
+              <div class="trust-text">
+                <strong>256-bit SSL Encrypted</strong>
+                <span>Your data is fully encrypted in transit</span>
+              </div>
+            </div>
+            <div class="trust-item fade-up stagger-3">
+              <div class="trust-icon">⏰</div>
+              <div class="trust-text">
+                <strong>48-Hour Response</strong>
+                <span>Guaranteed acknowledgment within 2 business days</span>
+              </div>
+            </div>
+            <div class="trust-item fade-up stagger-4">
+              <div class="trust-icon">👤</div>
+              <div class="trust-text">
+                <strong>Dedicated Case Manager</strong>
+                <span>A specialist handles your case end-to-end</span>
+              </div>
+            </div>
+            <div class="trust-item fade-up stagger-5">
+              <div class="trust-icon">📊</div>
+              <div class="trust-text">
+                <strong>Real-Time Case Tracking</strong>
+                <span>Monitor your complaint status at any time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form card -->
+        <div class="form-card fade-up stagger-1">
+          <div id="formWrapper">
+            <h3 style="font-size:1.2rem;font-weight:800;color:var(--gray-900);margin-bottom:6px;">Case Details</h3>
+            <p style="font-size:.82rem;color:var(--gray-400);margin-bottom:28px;">All fields marked <span style="color:var(--red-500);">*</span> are required</p>
+            <form id="complaintForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="fname">First Name <span>*</span></label>
+                  <input class="form-input" type="text" id="fname" placeholder="John" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lname">Last Name <span>*</span></label>
+                  <input class="form-input" type="text" id="lname" placeholder="Smith" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address <span>*</span></label>
+                  <input class="form-input" type="email" id="email" placeholder="john@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number</label>
+                  <input class="form-input" type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="issueType">Issue Type <span>*</span></label>
+                <select class="form-select" id="issueType" required>
+                  <option value="">— Select issue type —</option>
+                  <option value="crypto">Cryptocurrency / Bitcoin Issue</option>
+                  <option value="failed">Failed Transaction</option>
+                  <option value="international">International Transfer Fee</option>
+                  <option value="unauthorized">Unauthorized / Fraudulent Charge</option>
+                  <option value="delay">Transfer Delay</option>
+                  <option value="account">Account Dispute</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="txnId">Transaction ID / Hash <span>*</span></label>
+                  <input class="form-input" type="text" id="txnId" placeholder="e.g. 0x3f4a... or TXN-982041" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="amount">Transaction Amount <span>*</span></label>
+                  <input class="form-input" type="text" id="amount" placeholder="e.g. $2,500.00" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wallet">Wallet Address / Account Number</label>
+                <input class="form-input" type="text" id="wallet" placeholder="Bitcoin / ETH wallet or bank account number" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="txnDate">Transaction Date <span>*</span></label>
+                  <input class="form-input" type="date" id="txnDate" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="currency">Currency</label>
+                  <select class="form-select" id="currency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="BTC">BTC — Bitcoin</option>
+                    <option value="ETH">ETH — Ethereum</option>
+                    <option value="USDT">USDT — Tether</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="description">Describe Your Issue <span>*</span></label>
+                <textarea class="form-textarea" id="description" placeholder="Please provide a detailed description of the issue, what happened, and what outcome you are seeking..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Supporting Documents</label>
+                <div class="file-upload" onclick="showToast('📎 File upload is visual only in this demo')">
+                  <input type="file" accept="image/*,.pdf" multiple tabindex="-1" />
+                  <div class="file-upload-icon">📎</div>
+                  <div class="file-upload-text"><strong>Click to upload</strong> or drag & drop<br><span style="font-size:.73rem;color:var(--gray-400);">PNG, JPG, PDF — max 10MB each</span></div>
+                </div>
+              </div>
+              <button type="submit" class="form-submit" id="submitBtn">
+                <span id="submitIcon">📤</span>
+                <span id="submitText">Submit Complaint</span>
+              </button>
+              <p class="form-note">🔒 Encrypted and confidential. We never share your data with third parties.</p>
+            </form>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Case Submitted Successfully</div>
+            <div class="success-sub">Your complaint has been received and assigned to a specialist. You'll get a confirmation email within 24 hours.</div>
+            <div class="ticket-ref" id="generatedTicket"></div>
+            <br /><br />
+            <a href="#tracker" class="btn-primary" style="display:inline-flex;">🔍 Track My Case</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATUS TRACKER ===================== -->
+  <section class="tracker-section" id="tracker">
+    <div class="section-inner">
+      <div class="section-header centered">
+        <div class="section-tag fade-up">Case Management</div>
+        <h2 class="section-title fade-up stagger-1">Track Your Case Status</h2>
+        <p class="section-sub fade-up stagger-2">Enter your ticket number to see real-time progress on your complaint.</p>
+      </div>
+      <div class="tracker-search fade-up stagger-2">
+        <input class="tracker-input" type="text" id="trackerInput" placeholder="Enter ticket number e.g. TKT-20481" />
+        <button class="tracker-btn" onclick="trackTicket()">Track</button>
+      </div>
+      <div class="tracker-card fade-up stagger-3">
+        <div class="tracker-meta">
+          <div>
+            <div class="tracker-id" id="trackerTicketId">#TKT-20481</div>
+            <div class="tracker-date" id="trackerDate">Submitted: June 12, 2025 · 09:44 AM</div>
+          </div>
+          <span class="status-badge status-review" id="trackerStatus">Under Review</span>
+        </div>
+        <div class="steps-track">
+          <div class="step-item done" id="step1">
+            <div class="step-circle">✓</div>
+            <div class="step-label">Submitted</div>
+          </div>
+          <div class="step-item done" id="step2">
+            <div class="step-circle">✓</div>
+            <div class="step-label">Received</div>
+          </div>
+          <div class="step-item active" id="step3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Reviewing</div>
+          </div>
+          <div class="step-item" id="step4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Action</div>
+          </div>
+          <div class="step-item" id="step5">
+            <div class="step-circle">5</div>
+            <div class="step-label">Resolved</div>
+          </div>
+        </div>
+        <div class="tracker-detail-grid">
+          <div class="tracker-detail-item">
+            <div class="tracker-detail-label">Issue Type</div>
+            <div class="tracker-detail-value" id="trackerType">Bitcoin Transfer Delay</div>
+          </div>
+          <div class="tracker-detail-item">
+            <div class="tracker-detail-label">Amount</div>
+            <div class="tracker-detail-value" id="trackerAmount">$2,440.00 BTC</div>
+          </div>
+          <div class="tracker-detail-item">
+            <div class="tracker-detail-label">Case Manager</div>
+            <div class="tracker-detail-value">Zk bank support</div>
+          </div>
+          <div class="tracker-detail-item">
+            <div class="tracker-detail-label">Est. Resolution</div>
+            <div class="tracker-detail-value">2–4 Business Days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq">
+    <div class="section-inner">
+      <div class="section-header centered">
+        <div class="section-tag fade-up">Common Questions</div>
+        <h2 class="section-title fade-up stagger-1">Frequently Asked Questions</h2>
+        <p class="section-sub fade-up stagger-2">Quick answers to the most common banking and crypto support questions.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-up">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How long does it take to resolve a Bitcoin or crypto transaction dispute?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Crypto disputes typically take 3–7 business days, depending on blockchain confirmation status and the exchange involved. For on-chain transactions, we verify the transaction hash, wallet addresses, and network status. If the issue involves an exchange or custodial service, resolution may require coordination with their compliance teams, which can extend timelines to 10–14 days.</div>
+          </div>
+        </div>
+        <div class="faq-item fade-up stagger-1">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">My international wire transfer was deducted from my account but the recipient never received the funds. What do I do?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Submit a complaint using our form with your SWIFT/BIC reference number, sending and receiving account details, and the exact transfer amount. We initiate a SWIFT recall or trace (MT199) within 48 hours of case assignment. Funds trapped in correspondent banks are typically identified within 5 business days. Ensure you have your bank's international transfer confirmation receipt ready to upload.</div>
+          </div>
+        </div>
+        <div class="faq-item fade-up stagger-2">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Can I dispute unexpected international transaction fees or FX markups?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. If the fees charged exceed the disclosed rates or were applied without proper notice, you have grounds for a dispute. Common refundable charges include hidden FX conversion markups, undisclosed correspondent bank fees, and duplicate processing charges. Submit the original fee disclosure from your bank alongside your transaction statement for the strongest case.</div>
+          </div>
+        </div>
+        <div class="faq-item fade-up stagger-3">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What information do I need to submit a complaint about a failed transaction?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">You'll need: (1) Transaction ID or reference number, (2) Exact amount and currency, (3) Date and time of the transaction, (4) Recipient account or wallet address, (5) A screenshot or PDF of the transaction confirmation or error message. For crypto, include the transaction hash from the blockchain explorer. The more detail you provide, the faster our specialists can act.</div>
+          </div>
+        </div>
+        <div class="faq-item fade-up stagger-4">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I know if my complaint has been received?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Immediately after submission, you'll receive a unique ticket number (e.g., TKT-XXXXX). Use the Status Tracker section on this page to monitor your case in real time. You'll also receive a confirmation email within 24 hours from our support team, along with a direct contact for your assigned case manager.</div>
+          </div>
+        </div>
+        <div class="faq-item fade-up stagger-5">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Is my personal and financial information secure on this platform?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">All data submitted through ZK Bank Support is protected with 256-bit SSL/TLS encryption during transmission. We never sell or share your personal information with third parties. Data is handled in compliance with applicable data protection regulations. Your complaint details are accessible only to your assigned support specialist and relevant compliance personnel.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="contact-section" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <div class="section-tag fade-up">Get in Touch</div>
+          <h2 class="section-title fade-up stagger-1">We're Here to Help, <br />Around the Clock</h2>
+          <p class="section-sub fade-up stagger-2">Reach our support specialists through live chat, email, or phone. Real humans, real answers.</p>
+          <div class="contact-methods">
+            <div class="contact-card fade-up stagger-2">
+              <div class="contact-card-icon">💬</div>
+              <div>
+                <div class="contact-card-label">Live Chat</div>
+                <div class="contact-card-value">Available Now — Avg. 2 min response</div>
+              </div>
+            </div>
+            <div class="contact-card fade-up stagger-3">
+              <div class="contact-card-icon">📧</div>
+              <div>
+                <div class="contact-card-label">Email Support</div>
+                <div class="contact-card-value">support@zkbanksupport.com</div>
+              </div>
+            </div>
+            <div class="contact-card fade-up stagger-4">
+              <div class="contact-card-icon">📞</div>
+              <div>
+                <div class="contact-card-label">Phone (Business Hours)</div>
+                <div class="contact-card-value">+1 (800) 555-0199</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up stagger-3">
+          <div class="live-chat-panel">
+            <div class="chat-panel-header">
+              <div class="chat-avatar">A</div>
+              <div>
+                <div class="chat-agent-name">Zk bank support — Support Specialist</div>
+                <div class="chat-agent-status">Online now</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg agent">Hi there! 👋 Welcome to ZK Bank Support. How can I help you today?</div>
+              <div class="chat-msg agent">I specialize in crypto disputes, failed transfers, and international fee refunds.</div>
+            </div>
+            <div class="chat-input-row">
+              <input class="chat-input" type="text" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()" />
+              <button class="chat-send" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+          <button class="start-chat-btn" onclick="openLiveChat()">
+            <span>💬</span> Start Live Chat with Tawk.to
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="https://i.postimg.cc/SsQ1Jp9F/IMG-4592.png" alt="ZK Bank Logo" loading="lazy" />
+          <p>ZK Bank Support is your dedicated portal for resolving banking and cryptocurrency disputes with speed, security, and transparency.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-links">
+            <a href="#complaint">Submit Complaint</a>
+            <a href="#tracker">Track Status</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Live Chat</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <div class="footer-links">
+            <a href="#categories">Crypto Support</a>
+            <a href="#categories">Failed Transfers</a>
+            <a href="#categories">International Fees</a>
+            <a href="#categories">Fraud Disputes</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Compliance</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-legal">© 2025 ZK Bank Support. All rights reserved.</div>
+        <div class="footer-badges">
+          <span class="footer-badge">SSL SECURED</span>
+          <span class="footer-badge">256-BIT ENC</span>
+          <span class="footer-badge">GDPR</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">ℹ️</span>
+    <span id="toastMsg">Message here</span>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ── Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ── Intersection Observer (fade-up / fade-in)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+
+    // ── Scroll to form with pre-select
+    function scrollToForm(type) {
+      const sel = document.getElementById('issueType');
+      if (sel) sel.value = type;
+      document.getElementById('complaint').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── Toast
+    let toastTimer;
+    function showToast(msg, icon = 'ℹ️') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    // ── FAQ accordion
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    // ── Complaint form
+    document.getElementById('complaintForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const required = ['fname', 'lname', 'email', 'issueType', 'txnId', 'amount', 'txnDate', 'description'];
+      let valid = true;
+      required.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = 'var(--red-500)';
+          el.style.boxShadow = '0 0 0 3px rgba(239,68,68,.15)';
+          valid = false;
+          el.addEventListener('input', () => {
+            el.style.borderColor = '';
+            el.style.boxShadow = '';
+          }, { once: true });
+        }
+      });
+      if (!valid) {
+        showToast('Please fill in all required fields.', '⚠️');
+        return;
+      }
+      const btn = document.getElementById('submitBtn');
+      btn.classList.add('loading');
+      document.getElementById('submitIcon').textContent = '⏳';
+      document.getElementById('submitText').textContent = 'Submitting...';
+      setTimeout(() => {
+        const ticketNum = 'TKT-' + Math.floor(20000 + Math.random() * 9999);
+        document.getElementById('generatedTicket').textContent = '📋 Reference: ' + ticketNum;
+        document.getElementById('formWrapper').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+        showToast('Complaint submitted! Ref: ' + ticketNum, '✅');
+        // Auto-fill tracker
+        document.getElementById('trackerInput').value = ticketNum;
+        document.getElementById('trackerTicketId').textContent = '#' + ticketNum;
+        document.getElementById('trackerDate').textContent = 'Submitted: ' + new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+        const type = document.getElementById('issueType');
+        const typeMap = {
+          crypto: 'Cryptocurrency Issue', failed: 'Failed Transaction',
+          international: 'International Fee', unauthorized: 'Unauthorized Charge',
+          delay: 'Transfer Delay', account: 'Account Dispute', other: 'Other'
+        };
+        document.getElementById('trackerType').textContent = typeMap[type.value] || 'Banking Issue';
+        document.getElementById('trackerAmount').textContent = document.getElementById('amount').value || '—';
+      }, 1800);
+    });
+
+    // ── Tracker
+    function trackTicket() {
+      const val = document.getElementById('trackerInput').value.trim();
+      if (!val) { showToast('Please enter a ticket number.', '⚠️'); return; }
+      document.getElementById('trackerTicketId').textContent = '#' + val.toUpperCase().replace(/^#+/,'');
+      document.getElementById('trackerDate').textContent = 'Submitted: ' + new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      showToast('Ticket found. Status: Under Review.', '🔍');
+    }
+    document.getElementById('trackerInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') trackTicket();
+    });
+
+    // ── Demo chat
+    const chatReplies = [
+      "I understand your concern. Could you please share your transaction ID or ticket number?",
+      "Thanks for that. I'm looking into it now — please give me just a moment.",
+      "I can see the details on our system. Let me escalate this to our crypto specialist right away.",
+      "Your case has been flagged as high priority. You'll receive an update within 2 hours.",
+      "Is there anything else I can help you with today?",
+      "I completely understand your frustration. We'll do everything possible to resolve this quickly."
+    ];
+    let replyIndex = 0;
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const messages = document.getElementById('chatMessages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-msg user';
+      userMsg.textContent = msg;
+      messages.appendChild(userMsg);
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+      setTimeout(() => {
+        const agentMsg = document.createElement('div');
+        agentMsg.className = 'chat-msg agent';
+        agentMsg.textContent = chatReplies[replyIndex % chatReplies.length];
+        replyIndex++;
+        messages.appendChild(agentMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000 + Math.random() * 800);
+    }
+
+    // ── Open Tawk.to live chat
+    function openLiveChat() {
+      if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
+        Tawk_API.maximize();
+      } else {
+        showToast('Live chat is loading. Please wait a moment.', '💬');
+      }
+    }
+
+    // ── Smooth parallax on hero (subtle)
+    window.addEventListener('scroll', () => {
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        const offset = window.scrollY * 0.25;
+        hero.style.backgroundPositionY = `${offset}px`;
+      }
+    }, { passive: true });
+  </script>
+
+  <!-- ============================================================
+       TAWK.TO LIVE CHAT WIDGET
+       Replace the property ID and widget ID below with your own
+       from tawk.to dashboard → Administration → Chat Widget
+  ============================================================ -->
+  <script>
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function(){
+      var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+      s1.async = true;
+      // ↓ Replace with YOUR Tawk.to Property ID and Widget ID
+      s1.src = '[embed.tawk.to](https://embed.tawk.to/YOUR_PROPERTY_ID/YOUR_WIDGET_ID)';
+      s1.charset = 'UTF-8';
+      s1.setAttribute('crossorigin', '*');
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script>
+
+  <!--
+    ALTERNATIVE CHAT WIDGET OPTIONS:
+    ─────────────────────────────────
+    SmartSupp:
+    <script>
+      var _smartsupp = _smartsupp || {};
+      _smartsupp.key = 'YOUR_SMARTSUPP_KEY';
+      window.smartsupp||(function(d) {
+        var s,c,o=window.smartsupp=function(){ o._.push(arguments)};o._=[];
+        s=d.createElement('script');c=d.getElementsByTagName('script')[0];
+        s.type='text/javascript';s.charset='utf-8';s.async=true;
+        s.src='[smartsuppchat.com](https://www.smartsuppchat.com/loader.js)';c.parentNode.insertBefore(s,c);
+      })(document);
+    </script>
+
+    Crisp:
+    <script>
+      window.$crisp=[];window.CRISP_WEBSITE_ID="YOUR_CRISP_ID";
+      (function(){d=document;s=d.createElement("script");
+      s.src="[client.crisp.chat](https://client.crisp.chat/l.js)";s.async=1;
+      d.getElementsByTagName("head")[0].appendChild(s);})();
+    </script>
+  -->
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69e048733937ef1c2e296e66/1jma1m1m3';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+</body>
+</html>
